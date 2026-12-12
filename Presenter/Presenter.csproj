@@ -101,13 +101,21 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AddPresenter.cs" />
+    <Compile Include="AddVM.cs" />
     <Compile Include="ChangePresenter.cs" />
+    <Compile Include="ChangeVM.cs" />
     <Compile Include="FindByOriginPresenter.cs" />
+    <Compile Include="FindByOriginVM.cs" />
     <Compile Include="GroupedByBodyPartsPresenter.cs" />
+    <Compile Include="GroupedByBodyPartsVM.cs" />
     <Compile Include="MainPresenter.cs" />
+    <Compile Include="MainVM.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SearchByIdPresenter.cs" />
+    <Compile Include="SearchByIdVM.cs" />
+    <Compile Include="ViewModel.cs" />
+    <Compile Include="ViewModelManager.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
