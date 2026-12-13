@@ -8,5 +8,6 @@ namespace ViewModel
 {
     public class ViewModelManager
     {
+
     }
 }

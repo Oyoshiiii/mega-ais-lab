@@ -23,7 +23,7 @@ namespace Presenter
             int choice = 0;
             bool valid = false;
 
-            Console.Write("Выберите вариант приложения:\n[1.] WnForms\n[2.] Консоль\nВвод: ");
+            Console.Write("Выберите вариант приложения:\n[1.] WinForms\n[2.] Консоль\nВвод: ");
 
             while (!valid)
             {
