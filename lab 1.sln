@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Presenter", "Presenter\Pres
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ViewWPF", "ViewWPF\ViewWPF.csproj", "{F634A0B4-76D9-4FB7-B30B-8D4ABC041829}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ViewModel", "ViewModel\ViewModel.csproj", "{D861A016-E81C-4D7D-B7BD-27CD1087A118}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -63,6 +65,10 @@ Global
 		{F634A0B4-76D9-4FB7-B30B-8D4ABC041829}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F634A0B4-76D9-4FB7-B30B-8D4ABC041829}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F634A0B4-76D9-4FB7-B30B-8D4ABC041829}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D861A016-E81C-4D7D-B7BD-27CD1087A118}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D861A016-E81C-4D7D-B7BD-27CD1087A118}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D861A016-E81C-4D7D-B7BD-27CD1087A118}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D861A016-E81C-4D7D-B7BD-27CD1087A118}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

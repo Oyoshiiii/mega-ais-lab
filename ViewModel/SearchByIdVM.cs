@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Presenter
+namespace ViewModel
 {
-    public class FindByOriginVM : ViewModel
+    public class SearchByIdVM
     {
     }
 }
