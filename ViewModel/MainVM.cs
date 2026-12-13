@@ -14,7 +14,7 @@ namespace ViewModel
     public class MainVM : ViewModel
     {
         //написать саммари
-        public ObservableCollection<ProsthesisDTO> prosthesesDTO { get; } = new ObservableCollection<ProsthesisDTO>();
+        public ObservableCollection<ProsthesisDTO> ProsthesesDTO { get; } = new ObservableCollection<ProsthesisDTO>();
 
         public ProsthesisDTO SelectedProsthesisDTO
         {
@@ -46,6 +46,9 @@ namespace ViewModel
         public ICommand FindByOriginCommand { get; private set; }
         public event Action FindByOriginRequested;
 
+        public ICommand SortAscCommand { get; private set; }
+        public ICommand SortDescCommand { get; private set; }
+
         public MainVM(ILogic logic)
         {
             _logic = logic;
@@ -64,6 +67,9 @@ namespace ViewModel
             GroupedByBodyPartsCommand = new RelayCommand(() => GroupedByBodyPartsRequested?.Invoke());
             FindByOriginCommand = new RelayCommand(() => FindByOriginRequested?.Invoke());
 
+            SortAscCommand = new RelayCommand(SortAsc);
+            SortDescCommand = new RelayCommand(SortDesc);
+
             LoadAll();
 
             callback(this);
@@ -71,21 +77,21 @@ namespace ViewModel
 
         private void OnDataChanged(IEnumerable<Prosthesis> prostheses)
         {
-            prosthesesDTO.Clear();
+            ProsthesesDTO.Clear();
 
             foreach(ProsthesisDTO prosthesis in ConvertToDTOProsthesesList(prostheses.ToList()))
             {
-                prosthesesDTO.Add(prosthesis);
+                ProsthesesDTO.Add(prosthesis);
             }
         }
 
         private void LoadAll()
         {
-            prosthesesDTO.Clear();
+            ProsthesesDTO.Clear();
 
             foreach(ProsthesisDTO prosthesis in ConvertToDTOProsthesesList(_logic.GetAllProstheses()))
             {
-                prosthesesDTO.Add(prosthesis);
+                ProsthesesDTO.Add(prosthesis);
             }
         }
 
@@ -97,6 +103,26 @@ namespace ViewModel
             }
 
             _logic.DeleteProsthesis(selectedProsthesisDTO.Id);
+        }
+
+        private void SortAsc()
+        {
+            ProsthesesDTO.Clear();
+
+            foreach(ProsthesisDTO prosthesis in ConvertToDTOProsthesesList(_logic.SortByPercentOfSanityLoss()))
+            {
+                ProsthesesDTO.Add(prosthesis);
+            }
+        }
+
+        private void SortDesc()
+        {
+            ProsthesesDTO.Clear();
+
+            foreach (ProsthesisDTO prosthesis in ConvertToDTOProsthesesList(_logic.SortByPercentOfSanityLossDescending()))
+            {
+                ProsthesesDTO.Add(prosthesis);
+            }
         }
 
         private List<ProsthesisDTO> ConvertToDTOProsthesesList(List<Prosthesis> prostheses)
