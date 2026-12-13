@@ -10,6 +10,8 @@ namespace ViewModel
 {
     public class ViewModelManager
     {
+        //написать саммари
+
         private ILogic _logic;
 
         public event Action<ViewModel> VMReady;
