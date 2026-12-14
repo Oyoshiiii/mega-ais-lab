@@ -17,7 +17,7 @@ namespace ViewWPF
     /// <summary>
     /// Логика взаимодействия для SearchByIdWindow.xaml
     /// </summary>
-    public partial class SearchByIdWindow : Window
+    public partial class SearchByIdWindow : View
     {
         public SearchByIdWindow()
         {

@@ -36,22 +36,25 @@ namespace ViewModel
         public ICommand ChangeProsthesisCommand { get; private set; }
         public event Action BackRequested;
 
-        public ChangeVM(ILogic logic, ProsthesisDTO selected)
+        public ChangeVM(ILogic logic, ProsthesisDTO selected = null)
         {
             _logic = logic;
 
             Origins = _logic.GetOriginList();
             BodyParts = _logic.GetBodyPartsList();
 
-            SelectedProsthesisDTO = new ProsthesisDTO(
-                SelectedProsthesisDTO.Id = selected.Id,
-                SelectedProsthesisDTO.ModelName = selected.ModelName,
-                SelectedProsthesisDTO.BodyPart = selected.BodyPart,
-                SelectedProsthesisDTO.PercentOfSanityLoss = selected.PercentOfSanityLoss,
-                SelectedProsthesisDTO.BuffDescription = selected.BuffDescription,
-                SelectedProsthesisDTO.DebuffDescription = selected.DebuffDescription,
-                SelectedProsthesisDTO.Origin = selected.Origin
-            );
+            if(selected != null)
+            {
+                SelectedProsthesisDTO = new ProsthesisDTO(
+                    SelectedProsthesisDTO.Id = selected.Id,
+                    SelectedProsthesisDTO.ModelName = selected.ModelName,
+                    SelectedProsthesisDTO.BodyPart = selected.BodyPart,
+                    SelectedProsthesisDTO.PercentOfSanityLoss = selected.PercentOfSanityLoss,
+                    SelectedProsthesisDTO.BuffDescription = selected.BuffDescription,
+                    SelectedProsthesisDTO.DebuffDescription = selected.DebuffDescription,
+                    SelectedProsthesisDTO.Origin = selected.Origin
+                );
+            }
         }
 
         public override void ReadyVM(Action<ViewModel> callback)
@@ -68,7 +71,11 @@ namespace ViewModel
                 return;
             }
 
-            _logic.ChangeProsthesis(SelectedProsthesisDTO.Id, SelectedProsthesisDTO.ModelName, SelectedProsthesisDTO.BodyPart, SelectedProsthesisDTO.PercentOfSanityLoss, SelectedProsthesisDTO.BuffDescription, SelectedProsthesisDTO.DebuffDescription, SelectedProsthesisDTO.Origin);
+            if(SelectedProsthesisDTO != null)
+            {
+                _logic.ChangeProsthesis(SelectedProsthesisDTO.Id, SelectedProsthesisDTO.ModelName, SelectedProsthesisDTO.BodyPart, SelectedProsthesisDTO.PercentOfSanityLoss, SelectedProsthesisDTO.BuffDescription, SelectedProsthesisDTO.DebuffDescription, SelectedProsthesisDTO.Origin);
+            }
+
             BackRequested?.Invoke();
         }
     }

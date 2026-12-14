@@ -17,7 +17,7 @@ namespace ViewWPF
     /// <summary>
     /// Логика взаимодействия для FindByOriginWindow.xaml
     /// </summary>
-    public partial class FindByOriginWindow : Window
+    public partial class FindByOriginWindow : View
     {
         public FindByOriginWindow()
         {

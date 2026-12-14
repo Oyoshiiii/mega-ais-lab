@@ -17,7 +17,7 @@ namespace ViewWPF
     /// <summary>
     /// Логика взаимодействия для GroupedByBodyPartsWindow.xaml
     /// </summary>
-    public partial class GroupedByBodyPartsWindow : Window
+    public partial class GroupedByBodyPartsWindow : View
     {
         public GroupedByBodyPartsWindow()
         {

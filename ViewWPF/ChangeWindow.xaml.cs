@@ -17,7 +17,7 @@ namespace ViewWPF
     /// <summary>
     /// Логика взаимодействия для ChangeWindow.xaml
     /// </summary>
-    public partial class ChangeWindow : Window
+    public partial class ChangeWindow : View
     {
         public ChangeWindow()
         {
