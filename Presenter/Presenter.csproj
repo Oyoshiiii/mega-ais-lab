@@ -98,6 +98,9 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AddPresenter.cs" />
@@ -137,6 +140,10 @@
     <ProjectReference Include="..\ViewWinForms\ViewWinForms.csproj">
       <Project>{91016e0a-ff8f-4c2b-b294-cc3d4382acc7}</Project>
       <Name>ViewWinForms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ViewWPF\ViewWPF.csproj">
+      <Project>{f634a0b4-76d9-4fb7-b30b-8d4abc041829}</Project>
+      <Name>ViewWPF</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

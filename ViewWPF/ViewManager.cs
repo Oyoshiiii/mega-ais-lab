@@ -59,7 +59,9 @@ namespace ViewWPF
             }
 
             view.SetViewModel(vm);
-            view.Show();
+
+            if (vm is MainVM) view.Show();
+            else view.ShowDialog();
         }
 
         private View CreateView(ViewModel.ViewModel vm)

@@ -21,7 +21,10 @@
 
         <TextBox Text="{Binding ModelName, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="152,43,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="395"/>
         <ComboBox ItemsSource="{Binding BodyParts}" SelectedItem="{Binding BodyPart, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="20" Margin="152,75,0,0" VerticalAlignment="Top" Width="148"/>
-        <Slider Value="{Binding PercentOfSanityLoss, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="20" Margin="152,110,0,0" VerticalAlignment="Top" Width="180" Maximum="90"/>
+        
+        <Slider x:Name="SanitySlider" Value="{Binding PercentOfSanityLoss, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="20" Margin="152,110,0,0" VerticalAlignment="Top" Width="180" Maximum="90" Minimum="2"/>
+        <TextBlock Text="{Binding ElementName=SanitySlider, Path=Value, StringFormat={}{0:0}}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="340,112,0,0" Width="40"/>
+
         <ComboBox ItemsSource="{Binding Origins}" SelectedItem="{Binding Origin, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="20" Margin="152,337,0,0" VerticalAlignment="Top" Width="395"/>
 
         <Button x:Name="SaveBtn" Command="{Binding AddProsthesisCommand}" Content="Сохранить" HorizontalAlignment="Left" Height="34" Margin="275,375,0,0" VerticalAlignment="Top" Width="130"/>

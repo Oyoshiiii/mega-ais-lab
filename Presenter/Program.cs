@@ -1,4 +1,5 @@
-﻿using BusinessLogic;
+﻿using ViewWPF;
+using BusinessLogic;
 using lab_1;
 using Ninject;
 using Shared;
@@ -9,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ViewWinForms;
+using System.Windows;
 
 namespace Presenter
 {
@@ -23,7 +25,7 @@ namespace Presenter
             int choice = 0;
             bool valid = false;
 
-            Console.Write("Выберите вариант приложения:\n[1.] WinForms\n[2.] Консоль\nВвод: ");
+            Console.Write("Выберите вариант приложения:\n[1.] WinForms\n[2.] Консоль\n[3.] WPF\nВвод: ");
 
             while (!valid)
             {
@@ -67,7 +69,7 @@ namespace Presenter
                     new FindByOriginPresenter(findByOriginView, logic);
                     new GroupedByBodyPartsPresenter(groupedByBodyPartsView, logic);
 
-                    Application.Run(mainView);
+                    System.Windows.Forms.Application.Run(mainView);
                     break;
 
                 case 2:
@@ -78,6 +80,13 @@ namespace Presenter
                     consoleView.LoadOriginList(logic.GetOriginList());
 
                     consoleView.ConsoleMain();
+                    break;
+
+                case 3:
+                    var wpfApp = new System.Windows.Application();
+                    ViewManager viewManager = new ViewManager(logic);
+                    viewManager.Start();
+                    wpfApp.Run();
                     break;
             }
         }

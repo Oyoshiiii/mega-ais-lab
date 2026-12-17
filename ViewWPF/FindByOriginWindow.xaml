@@ -9,18 +9,42 @@
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize">
     <Grid>
-        <DataGrid ItemsSource="{Binding FoundProsthesesDTO}" IsReadOnly="True" HorizontalAlignment="Center" Height="272" Margin="0,134,0,0" VerticalAlignment="Top" Width="752">
+        <DataGrid ItemsSource="{Binding FoundProsthesesDTO}" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" HorizontalAlignment="Center" Height="272" Margin="0,134,0,0" VerticalAlignment="Top" Width="752">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto"/>
-                <DataGridTextColumn Header="Название модели" Binding="{Binding ModelName}" Width="*"/>
-                <DataGridTextColumn Header="Часть тела" Binding="{Binding BodyPart}" Width="Auto"/>
-                <DataGridTextColumn Header="% потери рассудка" Binding="{Binding PercentOfSanityLoss}" Width="Auto"/>
-                <DataGridTextColumn Header="Бафф" Binding="{Binding BuffDescription}" Width="*"/>
-                <DataGridTextColumn Header="Дебафф" Binding="{Binding DebuffDescription}" Width="*"/>
-                <DataGridTextColumn Header="Происхождение" Binding="{Binding Origin}" Width="Auto"/>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="25" CanUserSort="False"/>
+                <DataGridTextColumn Header="Название модели" Binding="{Binding ModelName}" Width="*" CanUserSort="False"/>
+                <DataGridTextColumn Header="Часть тела" Binding="{Binding BodyPart}" Width="70">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="% потери рассудка" Binding="{Binding PercentOfSanityLoss}" Width="*" CanUserSort="False"/>
+                <DataGridTextColumn Header="Баффы" Binding="{Binding BuffDescription}" Width="*"  CanUserSort="False">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Дебаффы" Binding="{Binding DebuffDescription}" Width="*"  CanUserSort="False">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Локация" Binding="{Binding Origin}" Width="*" CanUserSort="False">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>
-        <ComboBox HorizontalAlignment="Left" Height="25" Margin="30,53,0,0" VerticalAlignment="Top" Width="458"/>
+        <ComboBox ItemsSource="{Binding Origins}" SelectedItem="{Binding SelectedOrigin}" HorizontalAlignment="Left" Height="25" Margin="30,53,0,0" VerticalAlignment="Top" Width="458"/>
         <Button x:Name="FindBtn" Command="{Binding FindCommand}" Content="Найти" HorizontalAlignment="Left" Height="25" Margin="511,53,0,0" VerticalAlignment="Top" Width="123"/>
         <Label Content="{Binding Message, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="30" Margin="30,93,0,0" VerticalAlignment="Top" Width="179"/>
         <Label Content="Локация/место нахождения" HorizontalAlignment="Left" Height="27" Margin="30,21,0,0" VerticalAlignment="Top" Width="210"/>

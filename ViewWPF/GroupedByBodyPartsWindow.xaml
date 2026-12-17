@@ -9,15 +9,39 @@
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize">
     <Grid>
-        <DataGrid ItemsSource="{Binding GroupedProsthesesDTO}" IsReadOnly="True" HorizontalAlignment="Center" Height="378" Margin="0,46,0,0" VerticalAlignment="Top" Width="780">
+        <DataGrid ItemsSource="{Binding GroupedProsthesesDTO}" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" HorizontalAlignment="Center" Height="378" Margin="0,46,0,0" VerticalAlignment="Top" Width="780">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto"/>
-                <DataGridTextColumn Header="Название модели" Binding="{Binding ModelName}" Width="*"/>
-                <DataGridTextColumn Header="Часть тела" Binding="{Binding BodyPart}" Width="Auto"/>
-                <DataGridTextColumn Header="% потери рассудка" Binding="{Binding PercentOfSanityLoss}" Width="Auto"/>
-                <DataGridTextColumn Header="Бафф" Binding="{Binding BuffDescription}" Width="*"/>
-                <DataGridTextColumn Header="Дебафф" Binding="{Binding DebuffDescription}" Width="*"/>
-                <DataGridTextColumn Header="Происхождение" Binding="{Binding Origin}" Width="Auto"/>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="25"/>
+                <DataGridTextColumn Header="Название модели" Binding="{Binding ModelName}" Width="*" CanUserSort="False"/>
+                <DataGridTextColumn Header="Часть тела" Binding="{Binding BodyPart}" Width="70" CanUserSort="False">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="% потери рассудка" Binding="{Binding PercentOfSanityLoss}" Width="*" CanUserSort="False"/>
+                <DataGridTextColumn Header="Баффы" Binding="{Binding BuffDescription}" Width="*" CanUserSort="False">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Дебаффы" Binding="{Binding DebuffDescription}" Width="*" CanUserSort="False">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Локация" Binding="{Binding Origin}" Width="*" CanUserSort="False">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>
         <Label Content="{Binding Message}" HorizontalAlignment="Left" Height="31" Margin="10,10,0,0" VerticalAlignment="Top" Width="288"/>

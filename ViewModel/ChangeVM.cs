@@ -43,22 +43,24 @@ namespace ViewModel
             Origins = _logic.GetOriginList();
             BodyParts = _logic.GetBodyPartsList();
 
-            if(selected != null)
+            if (selected != null)
             {
                 SelectedProsthesisDTO = new ProsthesisDTO(
-                    SelectedProsthesisDTO.Id = selected.Id,
-                    SelectedProsthesisDTO.ModelName = selected.ModelName,
-                    SelectedProsthesisDTO.BodyPart = selected.BodyPart,
-                    SelectedProsthesisDTO.PercentOfSanityLoss = selected.PercentOfSanityLoss,
-                    SelectedProsthesisDTO.BuffDescription = selected.BuffDescription,
-                    SelectedProsthesisDTO.DebuffDescription = selected.DebuffDescription,
-                    SelectedProsthesisDTO.Origin = selected.Origin
+                    selected.Id,
+                    selected.ModelName,
+                    selected.BodyPart,
+                    selected.PercentOfSanityLoss,
+                    selected.BuffDescription,
+                    selected.DebuffDescription,
+                    selected.Origin
                 );
             }
         }
 
         public override void ReadyVM(Action<ViewModel> callback)
         {
+            if (SelectedProsthesisDTO == null) return;
+
             ChangeProsthesisCommand = new RelayCommand(Change);
 
             callback(this);
@@ -66,12 +68,12 @@ namespace ViewModel
 
         private void Change()
         {
-            if(string.IsNullOrWhiteSpace(SelectedProsthesisDTO.ModelName) || string.IsNullOrWhiteSpace(SelectedProsthesisDTO.BuffDescription) || string.IsNullOrWhiteSpace(SelectedProsthesisDTO.DebuffDescription))
+            if (string.IsNullOrWhiteSpace(SelectedProsthesisDTO.ModelName) || string.IsNullOrWhiteSpace(SelectedProsthesisDTO.BuffDescription) || string.IsNullOrWhiteSpace(SelectedProsthesisDTO.DebuffDescription))
             {
                 return;
             }
 
-            if(SelectedProsthesisDTO != null)
+            if (SelectedProsthesisDTO != null)
             {
                 _logic.ChangeProsthesis(SelectedProsthesisDTO.Id, SelectedProsthesisDTO.ModelName, SelectedProsthesisDTO.BodyPart, SelectedProsthesisDTO.PercentOfSanityLoss, SelectedProsthesisDTO.BuffDescription, SelectedProsthesisDTO.DebuffDescription, SelectedProsthesisDTO.Origin);
             }

@@ -5,22 +5,46 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ViewWPF"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800"
+        Title="MainWindow" Height="480" Width="930"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize">
     <Grid>
-        <DataGrid  ItemsSource="{Binding ProsthesesDTO}" SelectedItem="{Binding SelectedProsthesisDTO}" IsReadOnly="True" HorizontalAlignment="Left" Height="402" Margin="201,22,0,0" VerticalAlignment="Top" Width="589">
+        <DataGrid  ItemsSource="{Binding ProsthesesDTO}" SelectedItem="{Binding SelectedProsthesisDTO}" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" HorizontalAlignment="Left" Height="402" Margin="201,22,0,0" VerticalAlignment="Top" Width="702">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto"/>
-                <DataGridTextColumn Header="Название модели" Binding="{Binding ModelName}" Width="*"/>
-                <DataGridTextColumn Header="Часть тела" Binding="{Binding BodyPart}" Width="Auto"/>
-                <DataGridTextColumn Header="% потери рассудка" Binding="{Binding PercentOfSanityLoss}" Width="Auto"/>
-                <DataGridTextColumn Header="Бафф" Binding="{Binding BuffDescription}" Width="*"/>
-                <DataGridTextColumn Header="Дебафф" Binding="{Binding DebuffDescription}" Width="*"/>
-                <DataGridTextColumn Header="Происхождение" Binding="{Binding Origin}" Width="Auto"/>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="25"/>
+                <DataGridTextColumn Header="Название модели" Binding="{Binding ModelName}" Width="*" CanUserSort="False"/>
+                <DataGridTextColumn Header="Часть тела" Binding="{Binding BodyPart}" Width="70" CanUserSort="False">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="% потери рассудка" Binding="{Binding PercentOfSanityLoss}" Width="*" CanUserSort="False"/>
+                <DataGridTextColumn Header="Баффы" Binding="{Binding BuffDescription}" Width="*" CanUserSort="False">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Дебаффы" Binding="{Binding DebuffDescription}" Width="*" CanUserSort="False">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Локация" Binding="{Binding Origin}" Width="*" CanUserSort="False">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>
-        
+
         <Button x:Name="GetAllBtn" Command="{Binding GetAllCommand}" Content="Вывести все" HorizontalAlignment="Left" Height="32" Margin="41,22,0,0" VerticalAlignment="Top" Width="124"/>
         <Button x:Name="GetByIdBtn" Command="{Binding GetByIdCommand}" Content="Поиск по ID" HorizontalAlignment="Left" Height="32" Margin="41,65,0,0" VerticalAlignment="Top" Width="124"/>
         <Button x:Name="AddBtn" Command="{Binding AddCommand}" Content="Добавить" HorizontalAlignment="Left" Height="32" Margin="41,108,0,0" VerticalAlignment="Top" Width="124"/>
