@@ -5,8 +5,25 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ViewWPF"
         mc:Ignorable="d"
-        Title="AddWindow" Height="450" Width="800">
+        Title="AddWindow" Height="450" Width="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
     <Grid>
-        
+        <Label Content="Модель" HorizontalAlignment="Left" Height="29" Margin="20,36,0,0" VerticalAlignment="Top" Width="56"/>
+        <Label Content="Часть тела" HorizontalAlignment="Left" Height="29" Margin="20,70,0,0" VerticalAlignment="Top" Width="70"/>
+        <Label Content="% потери рассудка" HorizontalAlignment="Left" Height="29" Margin="20,104,0,0" VerticalAlignment="Top" Width="117"/>
+        <Label Content="Баффы" HorizontalAlignment="Left" Height="29" Margin="20,138,0,0" VerticalAlignment="Top" Width="56"/>
+        <Label Content="Дебаффы" HorizontalAlignment="Left" Height="29" Margin="20,230,0,0" VerticalAlignment="Top" Width="63"/>
+        <Label Content="Локация" HorizontalAlignment="Left" Height="29" Margin="20,332,0,0" VerticalAlignment="Top" Width="63"/>
+
+        <TextBox Text="{Binding BuffDescription, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="65" Margin="152,152,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="395"/>
+        <TextBox Text="{Binding DebuffDescription, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="65" Margin="152,245,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="395"/>
+
+        <TextBox Text="{Binding ModelName, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="152,43,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="395"/>
+        <ComboBox ItemsSource="{Binding BodyParts}" SelectedItem="{Binding BodyPart, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="20" Margin="152,75,0,0" VerticalAlignment="Top" Width="148"/>
+        <Slider Value="{Binding PercentOfSanityLoss, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="20" Margin="152,110,0,0" VerticalAlignment="Top" Width="180" Maximum="90"/>
+        <ComboBox ItemsSource="{Binding Origins}" SelectedItem="{Binding Origin, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="20" Margin="152,337,0,0" VerticalAlignment="Top" Width="395"/>
+
+        <Button x:Name="SaveBtn" Command="{Binding AddProsthesisCommand}" Content="Сохранить" HorizontalAlignment="Left" Height="34" Margin="275,375,0,0" VerticalAlignment="Top" Width="130"/>
     </Grid>
 </local:View>

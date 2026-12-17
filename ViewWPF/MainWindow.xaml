@@ -5,20 +5,33 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ViewWPF"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
     <Grid>
-        <DataGrid HorizontalAlignment="Left" Height="402" Margin="201,22,0,0" VerticalAlignment="Top" Width="589" d:ItemsSource="{d:SampleData ItemCount=5}"/>
-        <Button Content="Вывести все" HorizontalAlignment="Left" Height="32" Margin="41,22,0,0" VerticalAlignment="Top" Width="124"/>
-        <Button Content="Поиск по ID" HorizontalAlignment="Left" Height="32" Margin="41,65,0,0" VerticalAlignment="Top" Width="124"/>
-        <Button Content="Добавить" HorizontalAlignment="Left" Height="32" Margin="41,108,0,0" VerticalAlignment="Top" Width="124"/>
-        <Button Content="Изменить" HorizontalAlignment="Left" Height="32" Margin="41,151,0,0" VerticalAlignment="Top" Width="124"/>
-        <Button Content="Удалить" HorizontalAlignment="Left" Height="32" Margin="41,194,0,0" VerticalAlignment="Top" Width="124"/>
-        <Button HorizontalAlignment="Left" Height="37" Margin="41,250,0,0" VerticalAlignment="Top" Width="124">
+        <DataGrid  ItemsSource="{Binding ProsthesesDTO}" SelectedItem="{Binding SelectedProsthesisDTO}" IsReadOnly="True" HorizontalAlignment="Left" Height="402" Margin="201,22,0,0" VerticalAlignment="Top" Width="589">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto"/>
+                <DataGridTextColumn Header="Название модели" Binding="{Binding ModelName}" Width="*"/>
+                <DataGridTextColumn Header="Часть тела" Binding="{Binding BodyPart}" Width="Auto"/>
+                <DataGridTextColumn Header="% потери рассудка" Binding="{Binding PercentOfSanityLoss}" Width="Auto"/>
+                <DataGridTextColumn Header="Бафф" Binding="{Binding BuffDescription}" Width="*"/>
+                <DataGridTextColumn Header="Дебафф" Binding="{Binding DebuffDescription}" Width="*"/>
+                <DataGridTextColumn Header="Происхождение" Binding="{Binding Origin}" Width="Auto"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        
+        <Button x:Name="GetAllBtn" Command="{Binding GetAllCommand}" Content="Вывести все" HorizontalAlignment="Left" Height="32" Margin="41,22,0,0" VerticalAlignment="Top" Width="124"/>
+        <Button x:Name="GetByIdBtn" Command="{Binding GetByIdCommand}" Content="Поиск по ID" HorizontalAlignment="Left" Height="32" Margin="41,65,0,0" VerticalAlignment="Top" Width="124"/>
+        <Button x:Name="AddBtn" Command="{Binding AddCommand}" Content="Добавить" HorizontalAlignment="Left" Height="32" Margin="41,108,0,0" VerticalAlignment="Top" Width="124"/>
+        <Button x:Name="ChangeBtn" Command="{Binding ChangeCommand}" Content="Изменить" HorizontalAlignment="Left" Height="32" Margin="41,151,0,0" VerticalAlignment="Top" Width="124"/>
+        <Button x:Name="RemovwBtn" Command="{Binding RemoveCommand}" Content="Удалить" HorizontalAlignment="Left" Height="32" Margin="41,194,0,0" VerticalAlignment="Top" Width="124"/>
+        <Button x:Name="GroupedByBodyPartsBtn" Command="{Binding GroupedByBodyPartsCommand}" HorizontalAlignment="Left" Height="37" Margin="41,250,0,0" VerticalAlignment="Top" Width="124">
             <Button.Content>
                 <TextBlock Text="Группировать по частям тела" TextWrapping="Wrap" Width="120" Margin="0, -2, 0, 0" TextAlignment="Center"/>
             </Button.Content>
         </Button>
-        <Button HorizontalAlignment="Left" Height="37" Margin="41,295,0,0" VerticalAlignment="Top" Width="124">
+        <Button x:Name="FindByOriginBtn" Command="{Binding FindByOriginCommand}" HorizontalAlignment="Left" Height="37" Margin="41,295,0,0" VerticalAlignment="Top" Width="124">
             <Button.Content>
                 <TextBlock Text="Поиск по месту нахождения" TextWrapping="Wrap" Width="120" Margin="0, -2, 0, 0" TextAlignment="Center"/>
             </Button.Content>
@@ -28,10 +41,9 @@
                 <TextBlock Text="Сортировка по % потери рассудка" TextWrapping="Wrap" Height="40" Width="100"/>
             </GroupBox.Header>
             <StackPanel>
-                <RadioButton Content="по возрастанию" HorizontalAlignment="Left" Height="16" Margin="0,0,0,0" VerticalAlignment="Top" Width="110"/>
-                <RadioButton Content="по убыванию" HorizontalAlignment="Left" Height="16" Margin="0,5,0,0" VerticalAlignment="Top" Width="110"/>
+                <RadioButton x:Name="SortAscRadioBtn" Command="{Binding SortAscCommand}" Content="по возрастанию" HorizontalAlignment="Left" Height="16" Margin="0,0,0,0" VerticalAlignment="Top" Width="110"/>
+                <RadioButton x:Name="SortDescRadioBtn" Command="{Binding SortDescCommand}" Content="по убыванию" HorizontalAlignment="Left" Height="16" Margin="0,5,0,0" VerticalAlignment="Top" Width="110"/>
             </StackPanel>
         </GroupBox>
-
     </Grid>
 </local:View>

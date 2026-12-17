@@ -13,7 +13,7 @@ namespace ViewModel
     public class GroupedByBodyPartsVM : ViewModel
     {
         //написать саммари
-        public List<ProsthesisDTO> groupedProsthesesDTO { get; private set; } = new List<ProsthesisDTO>();
+        public List<ProsthesisDTO> GroupedProsthesesDTO { get; private set; } = new List<ProsthesisDTO>();
         private ILogic _logic;
 
         public string Message
@@ -45,10 +45,10 @@ namespace ViewModel
 
         private void LoadGrouped()
         {
-            groupedProsthesesDTO.Clear();
-            groupedProsthesesDTO = ConvertToDTOProsthesesList(_logic.GroupByAllBodyParts());
+            GroupedProsthesesDTO.Clear();
+            GroupedProsthesesDTO = ConvertToDTOProsthesesList(_logic.GroupByAllBodyParts());
 
-            if(groupedProsthesesDTO == null)
+            if(GroupedProsthesesDTO == null)
             {
                 Message = "Протезов нет";
             }

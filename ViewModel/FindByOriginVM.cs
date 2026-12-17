@@ -16,8 +16,8 @@ namespace ViewModel
     {
         //написать саммари
 
-        public List<string> origins { get; } = new List<string>();
-        public ObservableCollection<ProsthesisDTO> foundProsthesesDTO { get; private set; } = new ObservableCollection<ProsthesisDTO>();
+        public List<string> Origins { get; } = new List<string>();
+        public ObservableCollection<ProsthesisDTO> FoundProsthesesDTO { get; private set; } = new ObservableCollection<ProsthesisDTO>();
 
         public string SelectedOrigin
         {
@@ -54,7 +54,7 @@ namespace ViewModel
         public FindByOriginVM(ILogic logic)
         {
             _logic = logic;
-            origins = _logic.GetOriginList();
+            Origins = _logic.GetOriginList();
 
             Message = "";
         }
@@ -68,14 +68,14 @@ namespace ViewModel
 
         private void LoadFound()
         {
-            foundProsthesesDTO.Clear();
+            FoundProsthesesDTO.Clear();
 
             foreach(ProsthesisDTO prosthesis in ConvertToDTOProsthesesList(_logic.GroupBySpecificOrigin(SelectedOrigin)))
             {
-                foundProsthesesDTO.Add(prosthesis);
+                FoundProsthesesDTO.Add(prosthesis);
             }
 
-            if(foundProsthesesDTO.Count == 0)
+            if(FoundProsthesesDTO.Count == 0)
             {
                 Message = "В этой области нет протезов";
             }

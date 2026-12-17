@@ -5,8 +5,21 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ViewWPF"
         mc:Ignorable="d"
-        Title="GroupedByBodyPartsWindow" Height="450" Width="800">
+        Title="GroupedByBodyPartsWindow" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
     <Grid>
-        
+        <DataGrid ItemsSource="{Binding GroupedProsthesesDTO}" IsReadOnly="True" HorizontalAlignment="Center" Height="378" Margin="0,46,0,0" VerticalAlignment="Top" Width="780">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto"/>
+                <DataGridTextColumn Header="Название модели" Binding="{Binding ModelName}" Width="*"/>
+                <DataGridTextColumn Header="Часть тела" Binding="{Binding BodyPart}" Width="Auto"/>
+                <DataGridTextColumn Header="% потери рассудка" Binding="{Binding PercentOfSanityLoss}" Width="Auto"/>
+                <DataGridTextColumn Header="Бафф" Binding="{Binding BuffDescription}" Width="*"/>
+                <DataGridTextColumn Header="Дебафф" Binding="{Binding DebuffDescription}" Width="*"/>
+                <DataGridTextColumn Header="Происхождение" Binding="{Binding Origin}" Width="Auto"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Label Content="{Binding Message}" HorizontalAlignment="Left" Height="31" Margin="10,10,0,0" VerticalAlignment="Top" Width="288"/>
     </Grid>
 </local:View>
