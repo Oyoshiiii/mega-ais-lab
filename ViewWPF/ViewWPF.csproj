@@ -55,6 +55,7 @@
       <DependentUpon>SearchByIdWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="View.cs" />
+    <Compile Include="ViewFactory.cs" />
     <Compile Include="ViewManager.cs" />
     <Page Include="AddWindow.xaml">
       <SubType>Designer</SubType>

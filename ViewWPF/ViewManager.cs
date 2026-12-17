@@ -50,7 +50,7 @@ namespace ViewWPF
         {
             if (!v_vm_comparator.TryGetValue(vm, out var view))
             {
-                view = CreateView(vm);
+                view = ViewFactory<ViewModel.ViewModel>.CreateView(vm);
 
                 if (view == null) return;
 
@@ -61,32 +61,6 @@ namespace ViewWPF
 
             if (vm is MainVM) view.Show();
             else view.ShowDialog();
-        }
-
-        private View CreateView(ViewModel.ViewModel vm)
-        {
-            switch (vm)
-            {
-                case MainVM mainVM:
-                    return new MainWindow();
-
-                case AddVM addVM:
-                    return new AddWindow();
-
-                case ChangeVM changeVM:
-                    return new ChangeWindow();
-
-                case SearchByIdVM searchByIdVM:
-                    return new SearchByIdWindow();
-
-                case FindByOriginVM searchByOriginVM:
-                    return new FindByOriginWindow();
-
-                case GroupedByBodyPartsVM groupedByBodyPartsVM:
-                    return new GroupedByBodyPartsWindow();
-
-                default: return null;
-            }
         }
     }
 }
