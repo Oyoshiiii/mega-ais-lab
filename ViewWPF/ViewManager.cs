@@ -15,6 +15,10 @@ namespace ViewWPF
         private ViewModelManager _vmManager;
         private Dictionary<ViewModel.ViewModel, View> v_vm_comparator; 
 
+        /// <summary>
+        /// инициализирует менеджер View
+        /// </summary>
+        /// <param name="logic">бизнес логика</param>
         public ViewManager(ILogic logic)
         {
             _vmManager = new ViewModelManager(logic);
@@ -23,16 +27,11 @@ namespace ViewWPF
             _vmManager.VMCloseRequested += OnVMCloseRequested;
 
             v_vm_comparator = new Dictionary<ViewModel.ViewModel, View>();
-            //{
-            //    {new MainVM(logic), new MainWindow()},
-            //    {new AddVM(logic), new AddWindow()},
-            //    {new ChangeVM(logic), new ChangeWindow()},
-            //    {new FindByOriginVM(logic), new FindByOriginWindow()},
-            //    {new GroupedByBodyPartsVM(logic), new GroupedByBodyPartsWindow()},
-            //    {new SearchByIdVM(logic), new SearchByIdWindow()}
-            //};
         }
 
+        /// <summary>
+        /// запускает работу ViewModel менеджера
+        /// </summary>
         public void Start()
         {
             _vmManager.Start();

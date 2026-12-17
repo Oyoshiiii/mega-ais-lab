@@ -11,13 +11,17 @@ namespace ViewModel
 {
     public class AddVM : ViewModel
     {
-        //написать саммари
 
         public List<string> BodyParts { get; } = new List<string>();
         public List<string> Origins { get; } = new List<string>();
 
         private ILogic _logic;
 
+        /// <summary>
+        /// Название модели протеза
+        /// возвращает название модели
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public string ModelName
         {
             get
@@ -32,6 +36,11 @@ namespace ViewModel
         }
         private string _modelName;
 
+        /// <summary>
+        /// Часть тела протеза
+        /// возвращает часть тела
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public string BodyPart
         {
             get
@@ -46,6 +55,11 @@ namespace ViewModel
         }
         private string _bodyPart;
 
+        /// <summary>
+        /// % потери рассудка
+        /// возвращает % потери рассудка
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public int PercentOfSanityLoss
         {
             get
@@ -60,6 +74,11 @@ namespace ViewModel
         }
         private int _percentOfSanityLoss;
 
+        /// <summary>
+        /// Описание баффов
+        /// возвращает описание баффов
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public string BuffDescription
         {
             get
@@ -74,6 +93,11 @@ namespace ViewModel
         }
         private string _buffDescription;
 
+        /// <summary>
+        /// Описание дебаффов
+        /// возвращает описание дебаффов
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public string DebuffDescription
         {
             get
@@ -88,6 +112,11 @@ namespace ViewModel
         }
         private string _debuffDescription;
 
+        /// <summary>
+        /// Локация/место нахождения протеза
+        /// возвращает локацию/место нахождения
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public string Origin
         {
             get
@@ -102,9 +131,19 @@ namespace ViewModel
         }
         private string _origin;
 
+        /// <summary>
+        /// команда добавления протеза
+        /// </summary>
         public ICommand AddProsthesisCommand { get; private set; }
+        /// <summary>
+        /// событие, запрашивающее закрытие текущего view
+        /// </summary>
         public event Action BackRequested;
 
+        /// <summary>
+        /// инициализирует AddViewModel для добавления протеза
+        /// </summary>
+        /// <param name="logic">бизнес-логика</param>
         public AddVM(ILogic logic)
         {
             _logic = logic;
@@ -113,6 +152,10 @@ namespace ViewModel
             BodyParts = _logic.GetBodyPartsList();
         }
 
+        /// <summary>
+        /// подготавливает ViewModel и сообщает о готовности
+        /// </summary>
+        /// <param name="callback">обратный вызов, принимающий ViewModel</param>
         public override void ReadyVM(Action<ViewModel> callback)
         {
             AddProsthesisCommand = new RelayCommand(Add);

@@ -12,10 +12,14 @@ namespace ViewModel
 {
     public class GroupedByBodyPartsVM : ViewModel
     {
-        //написать саммари
         public List<ProsthesisDTO> GroupedProsthesesDTO { get; private set; } = new List<ProsthesisDTO>();
         private ILogic _logic;
 
+        /// <summary>
+        /// Сообщение
+        /// возвращает сообщение
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public string Message
         {
             get
@@ -30,12 +34,20 @@ namespace ViewModel
         }
         private string _message;
 
+        /// <summary>
+        /// инициализирует ViewModel для группировки протезов по частям тела
+        /// </summary>
+        /// <param name="logic">бизнес логика</param>
         public GroupedByBodyPartsVM(ILogic logic)
         {
             _logic = logic;
             Message = "";
         }
 
+        /// <summary>
+        /// подготавливает ViewModel и сообщает о готовности
+        /// </summary>
+        /// <param name="callback">обратный вызов, принимающий ViewModel</param>
         public override void ReadyVM(Action<ViewModel> callback)
         {
             LoadGrouped();

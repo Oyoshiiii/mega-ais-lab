@@ -14,11 +14,14 @@ namespace ViewModel
 {
     public class FindByOriginVM : ViewModel
     {
-        //написать саммари
-
         public List<string> Origins { get; } = new List<string>();
         public ObservableCollection<ProsthesisDTO> FoundProsthesesDTO { get; private set; } = new ObservableCollection<ProsthesisDTO>();
 
+        /// <summary>
+        /// Выбранная локация/место нахождения протеза
+        /// возвращает выбранную локацию
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public string SelectedOrigin
         {
             get
@@ -33,6 +36,11 @@ namespace ViewModel
         }
         private string _selectedOrigin;
 
+        /// <summary>
+        /// Сообщение
+        /// возвращает сообщение
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public string Message
         {
             get
@@ -49,8 +57,15 @@ namespace ViewModel
 
         private ILogic _logic;
 
+        /// <summary>
+        /// команда поиска
+        /// </summary>
         public ICommand FindCommand { get; private set; }
 
+        /// <summary>
+        /// инициализирует ViewModel для поиска протезов по выбранной локации
+        /// </summary>
+        /// <param name="logic">бизнес логика</param>
         public FindByOriginVM(ILogic logic)
         {
             _logic = logic;
@@ -59,6 +74,10 @@ namespace ViewModel
             Message = "";
         }
 
+        /// <summary>
+        /// подготавливает ViewModel и сообщает о готовности
+        /// </summary>
+        /// <param name="callback">обратный вызов, принимающий ViewModel</param>
         public override void ReadyVM(Action<ViewModel> callback)
         {
             FindCommand = new RelayCommand(LoadFound);

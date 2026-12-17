@@ -10,18 +10,30 @@ namespace ViewModel
 {
     public class ViewModelManager
     {
-        //написать саммари
-
         private ILogic _logic;
 
+        /// <summary>
+        /// событие уведомляющее о готовности ViewModel
+        /// </summary>
         public event Action<ViewModel> VMReady;
+        /// <summary>
+        /// событие запрашивающее закрытие ViewModel
+        /// </summary>
         public event Action<ViewModel> VMCloseRequested;
 
+        /// <summary>
+        /// инициализирует менеджер ViewModel
+        /// </summary>
+        /// <param name="logic">бизнес логика</param>
         public ViewModelManager(ILogic logic)
         {
             _logic = logic;
         }
 
+        /// <summary>
+        /// запускает работу менеджера ViewModel
+        /// создает ViewModel главного окна и подписывается на события, сообщает о готовности
+        /// </summary>
         public void Start()
         {
             MainVM viewModel = new MainVM(_logic);

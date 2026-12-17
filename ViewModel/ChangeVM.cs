@@ -13,12 +13,16 @@ namespace ViewModel
 {
     public class ChangeVM : ViewModel
     {
-        //написать саммари
         public List<string> BodyParts { get; } = new List<string>();
         public List<string> Origins { get; } = new List<string>();
 
         private ILogic _logic;
 
+        /// <summary>
+        /// Выбранный протез
+        /// возвращает выбранный протез
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public ProsthesisDTO SelectedProsthesisDTO
         {
             get
@@ -33,9 +37,20 @@ namespace ViewModel
         }
         private ProsthesisDTO _selectedProsthesisDTO;
 
+        /// <summary>
+        /// команда изменения протеза
+        /// </summary>
         public ICommand ChangeProsthesisCommand { get; private set; }
+        /// <summary>
+        /// событие, запрашивающее закрытие текущего view
+        /// </summary>
         public event Action BackRequested;
 
+        /// <summary>
+        /// инициализирует CHangeViewModel для изменения выбранного протеза
+        /// </summary>
+        /// <param name="logic">бизнес-логик</param>
+        /// <param name="selected">выбранный протез</param>
         public ChangeVM(ILogic logic, ProsthesisDTO selected = null)
         {
             _logic = logic;
@@ -57,6 +72,10 @@ namespace ViewModel
             }
         }
 
+        /// <summary>
+        /// подготавливает ViewModel и сообщает о готовности
+        /// </summary>
+        /// <param name="callback">обратный вызов, принимающий ViewModel</param>
         public override void ReadyVM(Action<ViewModel> callback)
         {
             if (SelectedProsthesisDTO == null) return;

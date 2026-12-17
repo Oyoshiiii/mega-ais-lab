@@ -13,9 +13,13 @@ namespace ViewModel
 {
     public class MainVM : ViewModel
     {
-        //написать саммари
         public ObservableCollection<ProsthesisDTO> ProsthesesDTO { get; } = new ObservableCollection<ProsthesisDTO>();
 
+        /// <summary>
+        /// Выбранный протез
+        /// возвращает выбранный протез
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public ProsthesisDTO SelectedProsthesisDTO
         {
             get
@@ -32,28 +36,78 @@ namespace ViewModel
 
         private ILogic _logic;
 
+        /// <summary>
+        /// команла получения всех протезов
+        /// </summary>
         public ICommand GetAllCommand { get; private set; }
+        /// <summary>
+        /// команда получения протеза по id
+        /// </summary>
         public ICommand GetByIdCommand { get; private set; }
+        /// <summary>
+        /// событие запроса поиска по id
+        /// </summary>
         public event Action GetByIdRequested;
+        /// <summary>
+        /// команда добавления протеза
+        /// </summary>
         public ICommand AddCommand { get; private set; }
+        /// <summary>
+        /// событие запроса добавления протеза
+        /// </summary>
         public event Action AddRequested;
+        /// <summary>
+        /// команда изменения протеза
+        /// </summary>
         public ICommand ChangeCommand { get; private set; }
+        /// <summary>
+        /// событие запроса изменения протеза
+        /// </summary>
         public event Action<ProsthesisDTO> ChangeRequested;
+        /// <summary>
+        /// команда удаления протеза
+        /// </summary>
         public ICommand RemoveCommand { get; private set; }
 
+        /// <summary>
+        /// команда группировки протезов по частям тела
+        /// </summary>
         public ICommand GroupedByBodyPartsCommand { get; private set; }
+        /// <summary>
+        /// событие запроса группировки протезов по частям тела
+        /// </summary>
         public event Action GroupedByBodyPartsRequested;
+        /// <summary>
+        /// команда поиска протезов по выбранной локации
+        /// </summary>
         public ICommand FindByOriginCommand { get; private set; }
+        /// <summary>
+        /// событие запроса поиска протезов по выбранной локации
+        /// </summary>
         public event Action FindByOriginRequested;
 
+        /// <summary>
+        /// команда сортировки протезов по возрастанию % потери рассудка
+        /// </summary>
         public ICommand SortAscCommand { get; private set; }
+        /// <summary>
+        /// команда сортировки протезов по убыванию % потери рассудка
+        /// </summary>
         public ICommand SortDescCommand { get; private set; }
 
+        /// <summary>
+        /// инициализирует ViewModel главного окна
+        /// </summary>
+        /// <param name="logic">бизнес логика</param>
         public MainVM(ILogic logic)
         {
             _logic = logic;
         }
 
+        /// <summary>
+        /// подготавливает ViewModel и сообщает о готовности
+        /// </summary>
+        /// <param name="callback">обратный вызов, принимающий ViewModel</param>
         public override void ReadyVM(Action<ViewModel> callback)
         {
             _logic.DataChanged += OnDataChanged;

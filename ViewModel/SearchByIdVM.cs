@@ -11,10 +11,13 @@ namespace ViewModel
 {
     public class SearchByIdVM : ViewModel
     {
-        //написать саммари
-
         private ILogic _logic;
 
+        /// <summary>
+        /// id протеза
+        /// возвращает id
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public int Id
         {
             get
@@ -29,6 +32,11 @@ namespace ViewModel
         }
         private int _id;
 
+        /// <summary>
+        /// Сообщение
+        /// возвращает сообщение
+        /// при заполнении вызывает метод сообщающий об обновлении свойства
+        /// </summary>
         public string Message
         {
             get
@@ -43,14 +51,25 @@ namespace ViewModel
         }
         private string _message;
 
+        /// <summary>
+        /// команда поиска
+        /// </summary>
         public ICommand SearchCommand { get; private set; }
 
+        /// <summary>
+        /// инициализирует ViewModel для поиска протеза по id
+        /// </summary>
+        /// <param name="logic">бизнес логика</param>
         public SearchByIdVM(ILogic logic)
         {
             _logic = logic;
             Message = "";
         }
 
+        /// <summary>
+        /// подготавливает ViewModel и сообщает о готовности
+        /// </summary>
+        /// <param name="callback">обратный вызов, принимающий ViewModel</param>
         public override void ReadyVM(Action<ViewModel> callback)
         {
             SearchCommand = new RelayCommand(Search);
